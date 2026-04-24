@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adam & Nina | Cozy Together</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Adam and Nina home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>
+            <strong>Adam & Nina</strong>
+            <small>Cozy Together</small>
+          </span>
+        </a>
+
+        <nav class="nav-tabs" aria-label="Main sections">
+          <a href="#chat">Chat</a>
+          <a href="#movies">Movies</a>
+          <a href="#reminders">Reminders</a>
+          <a href="#games">Games</a>
+        </nav>
+
+        <label class="person-switch">
+          <span>I am</span>
+          <select id="personSelect">
+            <option value="Adam">Adam</option>
+            <option value="Nina">Nina</option>
+          </select>
+        </label>
+      </header>
+
+      <section id="home" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">shared little world</p>
+          <h1>A tiny online date room for messages, movies, reminders, and play.</h1>
+          <p>
+            Built for soft check-ins, synchronized nights in, and the kind of
+            small caring moments that make distance feel less distant.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#chat">Start chatting</a>
+            <a class="button ghost" href="#movies">Pick a movie</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="assets/cozy-date-space.png" alt="Cozy illustrated date room with a sofa, movie screen, messages, reminders, and games.">
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <article id="chat" class="panel chat-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">real-time notes</p>
+              <h2>Cozy Chat</h2>
+            </div>
+            <span id="presencePill" class="status-pill">Sync ready</span>
+          </div>
+
+          <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+          <form id="chatForm" class="message-form">
+            <input id="chatInput" type="text" maxlength="180" autocomplete="off" placeholder="Write something sweet..." aria-label="Message">
+            <button type="submit">Send</button>
+          </form>
+        </article>
+
+        <article id="movies" class="panel movie-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">date night</p>
+              <h2>Movie Nest</h2>
+            </div>
+            <span id="movieSyncPill" class="status-pill">Synced</span>
+          </div>
+
+          <div class="movie-layout">
+            <div class="screen-wrap">
+              <video id="moviePlayer" class="movie-screen" playsinline poster="assets/cozy-date-space.png"></video>
+              <div class="cinema-controls">
+                <button id="playPauseButton" type="button">Play</button>
+                <input id="movieProgress" type="range" min="0" max="1000" value="0" aria-label="Movie progress">
+                <span id="movieTime">0:00</span>
+              </div>
+            </div>
+
+            <div class="movie-side">
+              <div id="movieList" class="movie-list" aria-label="Movie choices"></div>
+              <form id="customMovieForm" class="mini-form">
+                <input id="customMovieUrl" type="url" placeholder="Paste a direct video link" aria-label="Direct video link">
+                <button type="submit">Add</button>
+              </form>
+            </div>
+          </div>
+        </article>
+
+        <article id="reminders" class="panel reminders-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">gentle care</p>
+              <h2>Reminder Garden</h2>
+            </div>
+            <button id="notifyButton" class="soft-button" type="button">Notifications</button>
+          </div>
+
+          <form id="reminderForm" class="reminder-form">
+            <input id="reminderText" type="text" maxlength="120" placeholder="Add a loving reminder..." aria-label="Reminder text">
+            <select id="reminderFor" aria-label="Reminder for">
+              <option value="Adam">For Adam</option>
+              <option value="Nina">For Nina</option>
+              <option value="Both">For both</option>
+            </select>
+            <input id="reminderTime" type="datetime-local" aria-label="Reminder time">
+            <button type="submit">Add</button>
+          </form>
+
+          <div id="reminderList" class="reminder-list"></div>
+
+          <div class="eat-card">
+            <div>
+              <p class="section-kicker">from Adam to Nina</p>
+              <h3>Eat Reminder</h3>
+              <p id="eatStatus">A gentle note can be sent whenever Nina needs a caring nudge.</p>
+            </div>
+            <div class="eat-actions">
+              <input id="eatMessage" type="text" maxlength="140" value="Nina love, please eat something cozy when you can. I care about you.">
+              <button id="sendEatReminder" type="button">Send now</button>
+            </div>
+          </div>
+        </article>
+
+        <article id="games" class="panel games-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">play together</p>
+              <h2>Tiny Games</h2>
+            </div>
+            <button id="resetGames" class="soft-button" type="button">Reset</button>
+          </div>
+
+          <div class="games-grid">
+            <section class="game-box">
+              <div class="game-title">
+                <h3>Love Tac Toe</h3>
+                <span id="tttStatus">Adam starts</span>
+              </div>
+              <div id="tttBoard" class="ttt-board" role="grid" aria-label="Love Tac Toe board"></div>
+            </section>
+
+            <section class="game-box">
+              <div class="game-title">
+                <h3>Memory Match</h3>
+                <span id="memoryStatus">Find the pairs</span>
+              </div>
+              <div id="memoryBoard" class="memory-board" aria-label="Memory Match board"></div>
+            </section>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "adam-nina-cozy-together",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A cozy real-time room for Adam and Nina.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
